@@ -9,22 +9,22 @@
     Setup Steps (if you have access)
 
 ## 1. Clone telegram-macos:
-mkdir -p ~/telegram-macos && cd ~/telegram-macos                       
-git clone https://github.com/TelegramMessenger/telegram-macos.git .    
-git submodule update --i
-git submodule update --init --recursive -- tools/agent-harness         
+mkdir -p ~/telegram-macos && cd ~/telegram-macos
+git clone https://github.com/TelegramMessenger/telegram-macos.git .
+git submodule update --init --recursive -- packeges/Loom submodules/telegram-ios
+git submodule update --init --recursive -- tools/agent-harness
 
 ## 2. Build Dictator:
 
-cd tools/agent-harness                                                 
-# Install required tools                                               
-brew install xcodes/xcodecmdline/xcodes                                
-brew install gnupg gpg-agent                                           
-gpg --connect-agent 'KEYMO
+cd tools/agent-harness
+# Install required tools
+brew install xcodes/xcodecmdline/xcodes
+brew install gnupg gpg-agent
+gpg --connect-agent 'KEYMO'
                                                                              
 # Build                                                                
-./build.sh                                                             
+./build.sh
 
 ## 3. Copy to Applications:
-cp -R tools/agent-harness/bin/Dictator.app /Applications/              
-open /Applications/Dictator.app                                        
+cp -R tools/agent-harness/bin/Dictator.app /Applications/
+open /Applications/Dictator.app
